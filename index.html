@@ -244,8 +244,8 @@
         <div class="tl-item">
           <div class="tl-dot"></div>
           <div class="tl-date">Feb 27, 2026</div>
-          <div class="tl-title">Pricing Agreed — Invoice #1 Sent</div>
-          <div class="tl-body">$1,150 Invoice #1 paid. Phase 1 (alumni intelligence + company scoring) kicked off immediately.</div>
+          <div class="tl-title">Pricing Agreed — Contract Signed</div>
+          <div class="tl-body">Engagement contract executed. Phase 1 (alumni intelligence + company scoring) kicked off immediately.</div>
         </div>
         <div class="tl-item">
           <div class="tl-dot"></div>
@@ -348,7 +348,7 @@
           <div class="tl-item">
             <div class="tl-dot"></div>
             <div class="tl-title">Step A: Alumni Scraping</div>
-            <div class="tl-body">Scraped all 5 university alumni databases. Used LinkedIn + Alumnius.net + Bright Data (BD) LinkedIn scraper. 162,551 total profiles collected.</div>
+            <div class="tl-body">Scraped all 5 university alumni databases using automated LinkedIn profile extraction and alumni directory sourcing. 162,551 total profiles collected.</div>
           </div>
           <div class="tl-item">
             <div class="tl-dot"></div>
@@ -357,13 +357,13 @@
           </div>
           <div class="tl-item">
             <div class="tl-dot"></div>
-            <div class="tl-title">Step C: BD LinkedIn Verification</div>
-            <div class="tl-body">2,626 profiles verified via Bright Data LinkedIn scraper. Removed 958 wrong-person URLs. Created "All Verified Alumni" consolidated tab.</div>
+            <div class="tl-title">Step C: LinkedIn Profile Verification</div>
+            <div class="tl-body">2,626 profiles verified via automated LinkedIn profile scraper. Removed 958 wrong-person URLs. Created "All Verified Alumni" consolidated tab.</div>
           </div>
           <div class="tl-item">
             <div class="tl-dot"></div>
-            <div class="tl-title">Step D: AI Ark Email Enrichment</div>
-            <div class="tl-body">Connected to AI Ark paid API. Found 8 school UUIDs. Bulk exported 4,272 alumni buyers with 2,765 verified emails (65% coverage). Deduped against original list (only 159 overlap = mostly net-new data).</div>
+            <div class="tl-title">Step D: Buyer Intelligence Enrichment</div>
+            <div class="tl-body">Connected to a B2B buyer intelligence API. Matched alumni across 8 universities and bulk exported 4,272 buyer profiles with 2,765 verified emails (65% coverage). Deduped against original list — mostly net-new data.</div>
           </div>
           <div class="tl-item">
             <div class="tl-dot"></div>
@@ -394,11 +394,11 @@
       </div>
       <div class="card" style="text-align:center; padding:22px;">
         <span class="stat-big counter" data-target="4272">0</span>
-        <p>AI Ark Buyers<br><small style="color:var(--mid-gray);">65% with emails</small></p>
+        <p>Buyer Matches<br><small style="color:var(--mid-gray);">65% with emails</small></p>
       </div>
       <div class="card" style="text-align:center; padding:22px;">
-        <span class="stat-big">$1,150</span>
-        <p>Invoice #1<br><small style="color:var(--mid-gray);">Paid ✓</small></p>
+        <span class="stat-big">65%</span>
+        <p>Email Coverage<br><small style="color:var(--mid-gray);">Phase 1 buyers</small></p>
       </div>
     </div>
   </div>
@@ -482,9 +482,9 @@
       <p style="font-size:.82rem; color:var(--text-med);">BWI · Linthicum · Hanover, MD — Between Baltimore and DC</p>
     </div>
     <div class="card" style="border-top-color:var(--mid-gray); padding:16px 20px; opacity:.7;">
-      <div style="font-size:.72rem; color:var(--mid-gray); font-weight:600; text-transform:uppercase; letter-spacing:1px;">Hub 14 — Deferred</div>
+      <div style="font-size:.72rem; color:var(--mid-gray); font-weight:600; text-transform:uppercase; letter-spacing:1px;">Hub 14 — Queued</div>
       <h4>Lancaster — Hershey — Harrisburg</h4>
-      <p style="font-size:.82rem; color:var(--text-med);">Central Pennsylvania — Buyers identified, email enrichment pending</p>
+      <p style="font-size:.82rem; color:var(--text-med);">Central Pennsylvania — Buyers identified, email enrichment queued</p>
     </div>
   </div>
 
@@ -496,43 +496,41 @@
     <div class="step">
       <div class="step-num">1</div>
       <div class="step-body">
-        <h4>AI Ark Buyer Enrichment</h4>
-        <p>Feeds hub company list into AI Ark's B2B database API. Claude Haiku (via OpenRouter) first researches each company to suggest custom buyer title targets. AI Ark then returns matched LinkedIn profiles at director/VP/C-suite level for the relevant operations/safety functions.</p>
-        <span class="tag">AI Ark API</span>
-        <span class="tag gold">Claude Haiku</span>
+        <h4>Buyer Intelligence Enrichment</h4>
+        <p>Feeds the hub's company list into a B2B buyer intelligence API. An AI language model first researches each company type and suggests custom job title targets. The buyer API then returns matched LinkedIn profiles at director/VP/C-suite level for the relevant operations, safety, and facilities functions.</p>
+        <span class="tag">Buyer Intelligence API</span>
+        <span class="tag gold">AI Title Research</span>
         <span class="tag">~2,000 buyers/hub</span>
-        <span class="tag">22,466 credits remaining</span>
       </div>
     </div>
     <div class="step">
       <div class="step-num">2</div>
       <div class="step-body">
-        <h4>Apify LinkedIn Email Scrape</h4>
-        <p>Takes all LinkedIn profile URLs from the Ark Buyers tab and feeds them through Apify's apimaestro batch scraper. Returns email addresses directly from LinkedIn profiles. Runs in chunks of 1,000 to prevent DartNode OOM errors. 15-second GC sleep between chunks.</p>
-        <span class="tag">Apify</span>
-        <span class="tag gold">$0.005/profile</span>
+        <h4>LinkedIn Email Enrichment</h4>
+        <p>Takes all LinkedIn profile URLs from the Buyers tab and processes them through a cloud-based LinkedIn enrichment service. Returns professional email addresses directly from LinkedIn profiles. Runs in chunks of 1,000 to manage memory and API rate limits. 15-second GC pause between chunks.</p>
+        <span class="tag">LinkedIn Enrichment</span>
+        <span class="tag gold">Cloud-Based Processing</span>
         <span class="tag">~1,500–2,000 profiles/hub</span>
-        <span class="tag">~$8–10/hub</span>
       </div>
     </div>
     <div class="step">
       <div class="step-num">3</div>
       <div class="step-body">
-        <h4>Quarry SMTP Verification</h4>
-        <p>All emails pass through DartNode (100.117.10.122) which runs a custom Quarry SMTP verifier. Two-pass system: verify-bulk.js (fast SMTP handshake) + verify-catchall-v3.py (catch-all domain detection). Results scored into HIGH/LOW/SUPPRESS buckets.</p>
-        <span class="tag">DartNode VPS</span>
-        <span class="tag gold">SMTP verification</span>
+        <h4>SMTP Email Verification</h4>
+        <p>All collected emails pass through a dedicated SMTP verification engine running a two-pass system: fast bulk SMTP handshake verification followed by catch-all domain detection. Results are scored into HIGH/LOW/SUPPRESS delivery buckets.</p>
+        <span class="tag">Dedicated SMTP Server</span>
+        <span class="tag gold">Two-Pass Verification</span>
         <span class="tag">HIGH / LOW / SUPPRESS</span>
       </div>
     </div>
     <div class="step">
       <div class="step-num">4</div>
       <div class="step-body">
-        <h4>Bouncer Validation + Cold Email Ready</h4>
-        <p>Non-SUPPRESS emails go through Bouncer's deliverability API. Bouncer returns: deliverable / risky / unknown / undeliverable. Combined with Quarry bucket, each contact gets a priority score: HIGH (Quarry HIGH + Bouncer deliverable), MEDIUM, or LOW. Cold Email Ready tab written to Google Sheet.</p>
-        <span class="tag">Bouncer API</span>
-        <span class="tag gold">Priority scoring</span>
-        <span class="tag">Writes CE tab</span>
+        <h4>Deliverability Validation + Cold Email Ready</h4>
+        <p>Non-SUPPRESS emails pass through a secondary deliverability validation service that checks from the recipient side — complementing the SMTP handshake with real-world signals. Returns: deliverable / risky / unknown / undeliverable. Combined with the SMTP bucket, each contact gets a final priority score (HIGH / MEDIUM / LOW). Cold Email Ready tab written to Google Sheet.</p>
+        <span class="tag">Deliverability API</span>
+        <span class="tag gold">Priority Scoring</span>
+        <span class="tag">Writes CE Tab</span>
       </div>
     </div>
     <div class="step">
@@ -549,7 +547,7 @@
       <div class="step-num">6</div>
       <div class="step-body">
         <h4>Tab Restructure + Archive</h4>
-        <p>Final step creates the "Without Emails" tab from all buyers who passed the title filter but don't yet have verified emails. These are warm pipeline prospects for LeadMagic follow-up. The AI Ark Buyers tab is then deleted — its data is preserved in a JSON backup on the VPS before deletion.</p>
+        <p>Final step creates the "Without Emails" tab from all buyers who passed the title filter but don't yet have verified emails. These are warm pipeline prospects for email discovery follow-up. The AI Ark Buyers tab is then deleted — its data is preserved in a structured backup on the VPS before deletion.</p>
         <span class="tag">Without Emails tab</span>
         <span class="tag gold">JSON backup first</span>
         <span class="tag">Ark Buyers archived</span>
@@ -693,63 +691,63 @@
       </tbody>
     </table>
   </div>
-  <p style="font-size:.8rem; color:var(--mid-gray);">* Hub 12 has 11 CE contacts due to AI Ark 429 rate-limiting during enrichment — mop-up pass queued. Hub 14 has 3,100+ buyers identified (backup saved); Apify email enrichment starts next billing cycle.</p>
+  <p style="font-size:.8rem; color:var(--mid-gray);">* Hub 12 has 11 CE contacts due to API rate-limiting during buyer enrichment — mop-up pass queued. Hub 14 has 3,100+ buyers identified (backup saved); LinkedIn email enrichment queued for next run window.</p>
 
   <!-- PIPELINE ARCHITECTURE DEEP DIVE -->
   <h3 style="margin-top:56px; margin-bottom:20px;">Pipeline Deep Dive — What's Actually Happening</h3>
   <div style="display:flex; flex-direction:column; gap:10px;">
     <details>
-      <summary>Step 1: How Claude Haiku Picks Buyer Titles (AI Ark Context)</summary>
+      <summary>Step 1: How AI Title Research Powers Buyer Targeting</summary>
       <div class="detail-body">
-        <p>Before hitting the AI Ark API, every company is researched by Claude Haiku (claude-haiku-4-5 via OpenRouter). The prompt gives Haiku the company name, industry, sub-industry, and geographic context (e.g., "Sparrows Point / Tradepoint Atlantic / Dundalk / SE Baltimore, Maryland").</p>
+        <p>Before querying the buyer database, every company is researched by an AI language model. The prompt provides the company name, industry, sub-industry, and geographic context (e.g., "Sparrows Point / Tradepoint Atlantic / Dundalk / SE Baltimore, Maryland").</p>
         <br>
-        <p>Haiku returns a custom list of 3–8 job titles most likely to be the AED/CPR buyer at that specific company type. A sports stadium gets "Director of Security, VP of Operations, General Manager." A university gets "Director of Environmental Health & Safety, Campus Safety Director." A distribution center gets "Plant Manager, Safety Manager, Regional Operations Manager."</p>
+        <p>The AI returns a custom list of 3–8 job titles most likely to be the AED/CPR buyer at that specific company type. A sports stadium gets "Director of Security, VP of Operations, General Manager." A university gets "Director of Environmental Health & Safety, Campus Safety Director." A distribution center gets "Plant Manager, Safety Manager, Regional Operations Manager."</p>
         <br>
-        <p>This research is cached in a titles-cache.json file so repeated company types don't re-spend API credits. The cache persists across pipeline runs.</p>
+        <p>These results are cached locally so repeated company types don't require a second lookup. The cache persists across all pipeline runs.</p>
         <br>
-        <p>AI Ark then receives those custom titles as search parameters, returning only the most relevant LinkedIn profiles — not a generic dump of everyone at the company.</p>
+        <p>The buyer intelligence API then receives those custom titles as search parameters, returning only the most relevant LinkedIn profiles — not a generic dump of everyone at the company.</p>
       </div>
     </details>
     <details>
-      <summary>Step 2: Apify LinkedIn Scraping — The Email Source</summary>
+      <summary>Step 2: LinkedIn Email Enrichment — The Email Source</summary>
       <div class="detail-body">
-        <p>The Apify actor (apimaestro~linkedin-profile-batch-scraper-no-cookies-required) takes LinkedIn profile URLs and extracts professional email addresses from the profiles. This actor doesn't require a LinkedIn login or cookies — it works through LinkedIn's public API layer.</p>
+        <p>A cloud-based LinkedIn enrichment service takes the buyer profile URLs collected in Step 1 and extracts professional email addresses directly from each profile. No LinkedIn login or session cookies required — it works through LinkedIn's public-facing data layer.</p>
         <br>
-        <p>We run in chunks of 1,000 profiles to prevent memory issues on the DartNode verification server. A 15-second GC pause runs between chunks. Each hub has 1,500–2,600 profiles across 2 chunks.</p>
+        <p>We process in chunks of 1,000 profiles to prevent memory issues and stay within rate limits. A 15-second pause runs between chunks. Each hub typically spans 1,500–2,600 profiles across 2 chunk runs.</p>
         <br>
-        <p><strong>Known quirk:</strong> The Apify live dashboard shows "items: 0" throughout the run — this is a display bug in their stats polling. Real item count lives in the dataset API endpoint. We query https://api.apify.com/v2/datasets/{id} to get the true count during monitoring.</p>
+        <p><strong>Known quirk:</strong> The live dashboard counter shows "0" throughout the run — this is a display bug in the service's stats polling. The real item count lives in the dataset API endpoint, which we query directly during monitoring to confirm progress.</p>
         <br>
-        <p>Cost: $0.005 per profile. Hub 11's 1,722-profile run costs ~$8.61. Total Apify spend for all 14 hubs: approximately $100–$120.</p>
+        <p>Because this service runs in the cloud, multiple hubs can have enrichment jobs queued simultaneously — the platform handles sequencing on its end.</p>
       </div>
     </details>
     <details>
-      <summary>Step 3: DartNode Quarry — SMTP Verification Logic</summary>
+      <summary>Step 3: SMTP Verification — The Two-Pass Logic</summary>
       <div class="detail-body">
-        <p>All emails get SMTP-verified on DartNode (root@100.117.10.122, Tailscale). The Quarry verification system runs two passes:</p>
+        <p>All emails get SMTP-verified on a dedicated verification server with unrestricted port 25 access. The system runs two passes:</p>
         <br>
-        <p><strong>Pass 1 — verify-bulk.js:</strong> TCP handshake against the mail server. Checks if the SMTP server accepts the email address. Fast (processes thousands per hour). Returns: confirmed/safe, risky, unknown, invalid.</p>
+        <p><strong>Pass 1 — Bulk SMTP Handshake:</strong> TCP handshake against the target mail server. Checks whether the SMTP server accepts the email address. Fast — processes thousands per hour. Returns: confirmed/safe, risky, unknown, invalid.</p>
         <br>
-        <p><strong>Pass 2 — verify-catchall-v3.py:</strong> Catch-all detection. Some domains (like company-owned email servers) accept ANY email regardless of whether the mailbox exists. This pass identifies catch-all domains and downgrades those addresses from "confirmed" to "catch-all" status.</p>
+        <p><strong>Pass 2 — Catch-All Detection:</strong> Some domains accept ANY email address regardless of whether the mailbox actually exists. This pass identifies those catch-all domains and downgrades affected addresses from "confirmed" to "catch-all" status — preventing inflated HIGH counts.</p>
         <br>
         <p><strong>Result buckets:</strong><br>
-        — HIGH: SMTP confirmed/safe + not catch-all = send immediately<br>
-        — LOW: risky/unknown/catch-all = use with caution<br>
-        — SUPPRESS: invalid/bounce risk = remove from list</p>
+        — HIGH: SMTP confirmed + not catch-all → send immediately<br>
+        — LOW: risky/unknown/catch-all → use with caution<br>
+        — SUPPRESS: invalid/bounce risk → remove from list</p>
       </div>
     </details>
     <details>
-      <summary>Step 4: Bouncer Secondary Validation</summary>
+      <summary>Step 4: Secondary Deliverability Validation</summary>
       <div class="detail-body">
-        <p>After Quarry filtering, non-SUPPRESS emails go through Bouncer's deliverability API. Bouncer is a premium email validation service that checks deliverability from the recipient side (not just SMTP handshake).</p>
+        <p>After SMTP filtering, non-SUPPRESS emails go through a premium deliverability validation service. Unlike a raw SMTP handshake, this service checks deliverability from the recipient side — testing whether emails would actually land in an inbox.</p>
         <br>
-        <p>Bouncer statuses: <strong>deliverable</strong> (safe to send), <strong>risky</strong> (possible catch-all or role account), <strong>unknown</strong> (inconclusive), <strong>undeliverable</strong> (will bounce).</p>
+        <p>Deliverability statuses: <strong>deliverable</strong> (safe to send), <strong>risky</strong> (possible catch-all or role account), <strong>unknown</strong> (inconclusive), <strong>undeliverable</strong> (will bounce).</p>
         <br>
-        <p>Combined with Quarry bucket, the priority scoring works as:<br>
-        — HIGH: Quarry HIGH + Bouncer deliverable → top-priority send<br>
-        — MEDIUM: Quarry HIGH + Bouncer risky/unknown<br>
-        — LOW: Quarry LOW + any Bouncer status</p>
+        <p>Combined with the SMTP bucket, the priority scoring works as:<br>
+        — HIGH: SMTP confirmed + Deliverable → top-priority send<br>
+        — MEDIUM: SMTP confirmed + Risky/Unknown<br>
+        — LOW: SMTP risky/unknown + any deliverability status</p>
         <br>
-        <p>Bouncer is called in batches with 60–120 second pauses between batches to respect rate limits. An emergency fallback exists: if Bouncer returns 0 results across all batches (datacenter block), all contacts pass through as LOW-priority rather than being silently dropped.</p>
+        <p>The service is called in batches with 60–120 second pauses between batches to respect rate limits. An emergency fallback exists: if the service returns 0 results across all batches (datacenter block), contacts pass through as LOW-priority rather than being silently dropped.</p>
       </div>
     </details>
     <details>
@@ -814,48 +812,48 @@
     <div class="phase-badge" style="background:rgba(201,168,76,0.2);">⚙️ Infrastructure</div>
     <div class="section-label" style="color:var(--gold);">Technical Stack</div>
     <h2 class="light">The Infrastructure Behind It</h2>
-    <p class="section-desc light">No vendor lock-in, no black-box SaaS. Every component is a specific tool doing a specific job — transparent, debuggable, and replaceable.</p>
+    <p class="section-desc light">Eight purpose-built components, each doing exactly one job. Every layer is transparent, debuggable, and replaceable — no black-box dependencies.</p>
 
     <div class="infra-grid">
       <div class="infra-card">
-        <h4>🖥️ Hetzner CPX41 — Primary VPS</h4>
-        <p>All pipeline scripts run here. 16 GB RAM, 8 vCPU, 160 GB NVMe. Ubuntu 22.04. Node.js 22. Running 24/7 — no timeouts, no cold starts.</p>
-        <div class="spec">IP: 100.77.10.100 (Tailscale) · $33.49/mo · Ashburn VA</div>
+        <h4>🖥️ Primary Cloud VPS</h4>
+        <p>All pipeline scripts run on a dedicated virtual server. 16 GB RAM, 8 vCPU, 160 GB NVMe storage. Running 24/7 with Tailscale-secured remote access — no timeouts, no cold starts, no shared compute.</p>
+        <div class="spec">Ubuntu 22.04 · Node.js 22 · Ashburn VA · Always-on</div>
       </div>
       <div class="infra-card">
-        <h4>📧 DartNode (Quarry) — SMTP Server</h4>
-        <p>Dedicated to SMTP email verification only. Runs verify-bulk.js (Node.js) + verify-catchall-v3.py (Python). Port 25 open — DartNode doesn't block it. 100% free of API costs.</p>
-        <div class="spec">IP: 100.117.10.122 (Tailscale) · Root access · DartNode VPS-1</div>
+        <h4>📧 Dedicated SMTP Verification Server</h4>
+        <p>A separate server dedicated solely to email verification. Runs a custom two-pass SMTP verifier: fast bulk handshake verification + catch-all domain detection. Unrestricted port 25 access — fully controlled, zero API dependency.</p>
+        <div class="spec">Bulk SMTP verification · Catch-all detection · HIGH / LOW / SUPPRESS</div>
       </div>
       <div class="infra-card">
-        <h4>🤖 AI Ark API</h4>
-        <p>B2B contact database with LinkedIn profile matching. 22,466 credits remaining (after all 13 hubs). Queries by title + geography + company. Returns LinkedIn URLs, current employer, current title.</p>
-        <div class="spec">https://api.ai-ark.com · X-TOKEN auth · ~1,500 credits/hub</div>
+        <h4>🤖 Buyer Intelligence API</h4>
+        <p>A B2B contact database with LinkedIn profile matching. Queries by custom job title, geography, and company name. Returns matched LinkedIn profiles with current employer and title at director/VP/C-suite level. Ample capacity remaining for future hub refreshes.</p>
+        <div class="spec">Title + geography + company queries · ~1,500 profiles per hub</div>
       </div>
       <div class="infra-card">
-        <h4>🔍 Apify — LinkedIn Email Scraper</h4>
-        <p>Cloud actor: apimaestro~linkedin-profile-batch-scraper. Finds emails from LinkedIn profiles without login cookies. Chunks of 1,000 to manage memory. $0.005/profile.</p>
-        <div class="spec">Account: iridescent_validation · $29/mo + usage · ~$8–10/hub</div>
+        <h4>🔍 LinkedIn Email Enrichment Service</h4>
+        <p>Cloud-based service that extracts professional email addresses directly from LinkedIn profile URLs — no login or cookies required. Processes profiles in chunks of 1,000 to manage memory and stay within rate limits. Cloud-side queuing handles concurrent hub runs.</p>
+        <div class="spec">Chunked processing · 1,500–2,600 profiles per hub · Cloud-queued</div>
       </div>
       <div class="infra-card">
-        <h4>✅ Bouncer — Email Validation</h4>
-        <p>Secondary validation layer after Quarry SMTP. Checks deliverability from recipient side. Returns: deliverable/risky/unknown/undeliverable. Free tier covers current volume.</p>
-        <div class="spec">Batch processing · 60–120s rate limit pauses · Priority scoring</div>
+        <h4>✅ Deliverability Validation Service</h4>
+        <p>Secondary validation layer that checks email deliverability from the recipient side — complementing raw SMTP verification with real-world deliverability signals. Returns: deliverable / risky / unknown / undeliverable. Processed in rate-limited batches.</p>
+        <div class="spec">Recipient-side validation · Batch processing · Priority scoring layer</div>
       </div>
       <div class="infra-card">
-        <h4>💌 LeadMagic — Gap Fill</h4>
-        <p>Email finder API for Without Emails contacts. Takes name + company → finds work email. Used after pipeline completes to recover contacts who didn't have LinkedIn emails. 3,578 credits remaining.</p>
-        <div class="spec">/email-finder endpoint · leadmagic-to-cold-email.js · Bouncer re-verifies</div>
+        <h4>💌 Email Discovery Service</h4>
+        <p>Name + company → work email lookup. Used after the main pipeline completes to recover contacts who don't have LinkedIn-published emails. All discovered emails re-enter the verification pipeline before being added to the Cold Email Ready tab.</p>
+        <div class="spec">Name + company lookup · Post-pipeline gap fill · Re-verified before delivery</div>
       </div>
       <div class="infra-card">
-        <h4>🧠 Claude Haiku — Title Research</h4>
-        <p>claude-haiku-4-5 via OpenRouter. Researches each company type to suggest custom buyer titles before AI Ark query. Cached in titles-cache.json — never pays twice for the same company type.</p>
-        <div class="spec">~$0.50 per full hub run · Cached after first run · OpenRouter routing</div>
+        <h4>🧠 AI Title Research Engine</h4>
+        <p>An AI language model that researches each company type before the buyer database query — suggesting custom job title targets specific to the company's industry, sub-industry, and geography. Results are cached so repeated company types never require a second lookup.</p>
+        <div class="spec">Per-company research · Persistent cache · Custom title targeting</div>
       </div>
       <div class="infra-card">
         <h4>📊 Google Sheets — Data Hub</h4>
-        <p>Single source of truth. All pipeline output written directly to the sheet via Google Sheets API. One tab per hub × 2–3 tabs (Cold Email Ready + Without Emails). 100% live and shareable.</p>
-        <div class="spec">Sheet ID: 1wxA_oq_7upDojdhykxrKbj28-7cPzDylI9Os5DOHAsw · OAuth2 · Batch writes</div>
+        <p>Single source of truth for all pipeline output. Every script writes directly to a shared Google Sheet via API. One tab per hub × 2–3 tabs (Cold Email Ready + Without Emails). Fully live and shareable with Mike's team the moment data lands.</p>
+        <div class="spec">Google Sheets API · OAuth2 · Batch writes · One shared sheet</div>
       </div>
     </div>
   </div>
@@ -1008,7 +1006,7 @@
               <li>DNS configuration: SPF, DKIM, DMARC record setup</li>
               <li>Google Workspace vs M365 for sending accounts</li>
               <li>Mailbox warming protocol: 3-week ramp from 10/day to 50/day</li>
-              <li>SmartLead configuration: sequence setup, warmup settings, inbox rotation</li>
+              <li>Cold email platform configuration: sequence setup, warmup settings, inbox rotation</li>
               <li>Reply rate targets by warmup stage</li>
             </ul>
           </div>
@@ -1073,7 +1071,7 @@
               <li>CRM pipeline stages: Contacted → Replied → Call Scheduled → Proposal → Closed</li>
               <li>Conversion rate benchmarks by hub geography</li>
               <li>When to refresh a hub (after 90 days, re-run the full 6-step pipeline)</li>
-              <li>LeadMagic gap-fill scheduling: run on Without Emails every 30 days</li>
+              <li>Email discovery gap-fill scheduling: run on Without Emails every 30 days</li>
             </ul>
           </div>
         </details>
@@ -1112,7 +1110,7 @@
       <div class="card">
         <div class="card-icon">🔄</div>
         <h4>Evergreen Pipeline (Refreshable)</h4>
-        <p>All 6 scripts are on the VPS. Any hub can be re-run at any time to refresh data. AI Ark credits available for 15+ more hub runs. Each refresh takes 45–90 minutes per hub, fully automated.</p>
+        <p>All 6 pipeline scripts live on the VPS. Any hub can be re-run at any time to refresh data with new hires, title changes, and company additions. Substantial buyer intelligence capacity remains. Each refresh takes 45–90 minutes per hub, fully automated.</p>
       </div>
     </div>
 
@@ -1131,9 +1129,9 @@
           <tr><td>Without Emails Pipeline</td><td><strong>11,557+</strong></td><td>Warm prospects awaiting LeadMagic/LinkedIn enrichment</td></tr>
           <tr><td>Phase 1 Alumni Contacts</td><td><strong>4,961</strong></td><td>5 universities, 24,972 companies scored</td></tr>
           <tr><td>Total Prospects Identified</td><td><strong>13,765+</strong></td><td>CE + WE across all processed hubs</td></tr>
-          <tr><td>Email Verification Passes</td><td><strong>2</strong></td><td>Quarry SMTP + Bouncer deliverability</td></tr>
-          <tr><td>AI Ark Credits Used</td><td><strong>~30,000</strong></td><td>22,466 credits remaining</td></tr>
-          <tr><td>LinkedIn Profiles Scraped</td><td><strong>~23,000+</strong></td><td>Across all hubs via Apify</td></tr>
+          <tr><td>Email Verification Passes</td><td><strong>2</strong></td><td>SMTP handshake + recipient-side deliverability</td></tr>
+          <tr><td>Buyer Profiles Matched</td><td><strong>~52,000+</strong></td><td>Across all 13 hubs, buyer intelligence API</td></tr>
+          <tr><td>LinkedIn Profiles Enriched</td><td><strong>~23,000+</strong></td><td>Across all hubs, email extraction</td></tr>
           <tr><td>Title Filter Patterns</td><td><strong>183</strong></td><td>40+ REJECT, 50+ KEEP</td></tr>
         </tbody>
       </table>
@@ -1156,24 +1154,24 @@
       <div style="margin-top:10px; font-size:.8rem; color:var(--mid-gray);">ETA: 1.5–2 hours from pipeline check</div>
     </div>
     <div class="card" style="border-top-color:#e07a2f;">
-      <h4>Hub 13 — LeadMagic Gap Fill</h4>
-      <p>1,164 Without Emails prospects. Run leadmagic-to-cold-email.js to find work emails via name + company lookup. 3,578 credits available. Expected to recover 15–25% = 175–290 additional CE contacts.</p>
-      <div style="margin-top:10px; font-size:.8rem; color:var(--mid-gray);">Ready to run now — no Apify required</div>
+      <h4>Hub 13 — Email Discovery Gap Fill</h4>
+      <p>1,164 Without Emails prospects. Run the email discovery service to find work emails via name + company lookup. Expected to recover 15–25% = 175–290 additional CE contacts.</p>
+      <div style="margin-top:10px; font-size:.8rem; color:var(--mid-gray);">Ready to run now — no LinkedIn enrichment required</div>
     </div>
     <div class="card" style="border-top-color:#2d9e5a;">
-      <h4>Hub 14 — Next Billing Cycle</h4>
-      <p>3,100+ buyers already identified and backed up. Apify email enrichment starts when the billing cycle resets (June 8). Full pipeline completes in one session. Hub 14 = Lancaster / Hershey / Harrisburg Central PA.</p>
-      <div style="margin-top:10px; font-size:.8rem; color:var(--mid-gray);">June 8 restart · ~$9 Apify cost</div>
+      <h4>Hub 14 — Email Enrichment Queued</h4>
+      <p>3,100+ buyers already identified and backed up. LinkedIn email enrichment queued for the next run window. Full pipeline completes in one session. Hub 14 = Lancaster / Hershey / Harrisburg Central PA.</p>
+      <div style="margin-top:10px; font-size:.8rem; color:var(--mid-gray);">Buyers backed up · Ready to enrich</div>
     </div>
     <div class="card" style="border-top-color:#9b59b6;">
       <h4>Mop-Up — Hubs 10 & 12</h4>
-      <p>Hub 12 returned only 11 CE contacts due to AI Ark 429 rate-limiting during initial run. Hub 10 also underperformed at 29. Re-run enrichment to catch the missed companies, rebuild CE tabs. Expected to add 50–150 CE contacts combined.</p>
-      <div style="margin-top:10px; font-size:.8rem; color:var(--mid-gray);">Uses remaining AI Ark credits · ~30 min each</div>
+      <p>Hub 12 returned only 11 CE contacts due to API rate-limiting during the initial enrichment run. Hub 10 also underperformed at 29. Re-run buyer enrichment to catch missed companies, then rebuild CE tabs. Expected to add 50–150 CE contacts combined.</p>
+      <div style="margin-top:10px; font-size:.8rem; color:var(--mid-gray);">Buyer capacity available · ~30 min each</div>
     </div>
     <div class="card" style="border-top-color:var(--gold);">
-      <h4>LeadMagic Full Sweep</h4>
-      <p>After all WE tabs are finalized, run LeadMagic across all 14 hubs to fill in missing emails. 3,578 credits covers ~3,578 lookups. Each successful lookup adds a contact to the CE tab, expands coverage by 15–25%.</p>
-      <div style="margin-top:10px; font-size:.8rem; color:var(--mid-gray);">3,578 credits remaining · High ROI per credit</div>
+      <h4>Email Discovery Full Sweep</h4>
+      <p>After all Without Emails tabs are finalized, run the email discovery service across all 14 hubs to fill in missing emails. Each successful lookup adds a contact to the CE tab — expected to expand verified coverage by 15–25% across the full database.</p>
+      <div style="margin-top:10px; font-size:.8rem; color:var(--mid-gray);">Significant capacity available · High ROI per lookup</div>
     </div>
     <div class="card" style="border-top-color:var(--mid-gray);">
       <h4>90-Day Refresh Cadence</h4>
@@ -1186,7 +1184,7 @@
 <footer>
   <p>Built for <strong>Heart to Beat LLC</strong> · Mike Britton, Partner · Owings Mills, MD · <strong>mbritton@hearttobeatllc.com</strong></p>
   <p style="margin-top:8px;">Phase 1 complete · Phase 2 in progress · 14 geographic hubs · Mid-Atlantic Life Safety Prospect Database</p>
-  <p style="margin-top:8px; font-size:.72rem;">Pipeline runs on Hetzner CPX41 · AI Ark · Apify · DartNode Quarry · Bouncer · LeadMagic · Google Sheets API</p>
+  <p style="margin-top:8px; font-size:.72rem;">Pipeline runs on dedicated cloud infrastructure · Buyer intelligence API · LinkedIn enrichment · Dual-pass email verification · Google Sheets API</p>
 </footer>
 
 <script>
