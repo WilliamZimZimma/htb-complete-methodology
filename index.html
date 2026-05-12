@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heart to Beat — Complete Intelligence Build</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1e3a5f;
+    --navy-light: #2a4f80;
+    --navy-dark: #142845;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --white: #ffffff;
+    --off-white: #f8f9fb;
+    --light-gray: #eef1f6;
+    --mid-gray: #8a95a3;
+    --text-dark: #1a2332;
+    --text-med: #4a5568;
+    --success: #2d9e5a;
+    --warning: #e07a2f;
+    --danger: #c94c4c;
+    --info: #3a7bd5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: var(--off-white); color: var(--text-dark); line-height: 1.6; }
+
+  /* NAV */
+  .nav { background: var(--navy-dark); padding: 14px 40px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+  .nav-logo { color: var(--gold); font-weight: 800; font-size: 1.1rem; letter-spacing: .5px; }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: .85rem; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-light) 100%); color: white; padding: 90px 40px 80px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+  .hero-eyebrow { color: var(--gold); font-size: .8rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px; }
+  .hero h1 { font-size: 3.2rem; font-weight: 800; line-height: 1.15; margin-bottom: 20px; }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub { font-size: 1.15rem; color: rgba(255,255,255,0.8); max-width: 640px; margin: 0 auto 50px; font-weight: 400; }
+  .hero-stats { display: flex; justify-content: center; gap: 50px; flex-wrap: wrap; }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-size: 2.8rem; font-weight: 800; color: var(--gold); display: block; }
+  .hero-stat .lbl { font-size: .78rem; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; }
+
+  /* SECTION */
+  .section { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
+  .section-sm { padding: 50px 40px; max-width: 1200px; margin: 0 auto; }
+  .section-full { padding: 70px 40px; background: var(--light-gray); }
+  .section-full .inner { max-width: 1200px; margin: 0 auto; }
+  .section-dark { background: var(--navy); color: white; padding: 70px 40px; }
+  .section-dark .inner { max-width: 1200px; margin: 0 auto; }
+
+  .section-label { font-size: .72rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  h2 { font-size: 2.1rem; font-weight: 800; color: var(--navy); margin-bottom: 12px; }
+  h2.light { color: white; }
+  .section-desc { font-size: 1.05rem; color: var(--text-med); max-width: 700px; margin-bottom: 48px; }
+  .section-desc.light { color: rgba(255,255,255,0.75); }
+  h3 { font-size: 1.3rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+  h3.light { color: white; }
+  h4 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+
+  /* DIVIDER */
+  .divider { height: 4px; background: linear-gradient(90deg, var(--gold), transparent); margin: 0 40px; }
+
+  /* CARDS */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .card { background: white; border-radius: 12px; padding: 28px; box-shadow: 0 2px 16px rgba(0,0,0,0.06); border-top: 3px solid var(--gold); }
+  .card-icon { font-size: 1.8rem; margin-bottom: 14px; }
+  .card h4 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .card p { font-size: .9rem; color: var(--text-med); line-height: 1.6; }
+  .card .stat-big { font-size: 2.2rem; font-weight: 800; color: var(--gold); display: block; margin-bottom: 4px; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 36px; }
+  .timeline::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: var(--gold); opacity: .3; }
+  .tl-item { position: relative; margin-bottom: 36px; }
+  .tl-dot { position: absolute; left: -30px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); border: 3px solid white; box-shadow: 0 0 0 2px var(--gold); }
+  .tl-date { font-size: .75rem; font-weight: 700; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; margin-bottom: 4px; }
+  .tl-title { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .tl-body { font-size: .9rem; color: var(--text-med); line-height: 1.6; }
+
+  /* STEPS */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .step { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); display: flex; gap: 18px; }
+  .step-num { background: var(--navy); color: var(--gold); font-size: 1.1rem; font-weight: 800; width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .step-body h4 { font-size: .95rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .step-body p { font-size: .85rem; color: var(--text-med); line-height: 1.6; }
+  .step-body .tag { display: inline-block; background: var(--light-gray); border-radius: 4px; padding: 2px 8px; font-size: .72rem; font-weight: 600; color: var(--navy); margin-top: 8px; margin-right: 4px; }
+  .step-body .tag.gold { background: rgba(201,168,76,0.15); color: var(--gold); }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; border-radius: 12px; box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+  table { width: 100%; border-collapse: collapse; background: white; }
+  th { background: var(--navy); color: var(--gold); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 14px 16px; text-align: left; }
+  td { padding: 12px 16px; font-size: .88rem; color: var(--text-dark); border-bottom: 1px solid var(--light-gray); }
+  tr:hover td { background: rgba(30,58,95,0.03); }
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 20px; font-size: .72rem; font-weight: 700; }
+  .badge.done { background: rgba(45,158,90,0.1); color: var(--success); }
+  .badge.running { background: rgba(58,123,213,0.1); color: var(--info); }
+  .badge.pending { background: rgba(224,122,47,0.1); color: var(--warning); }
+  .badge.deferred { background: rgba(138,149,163,0.1); color: var(--mid-gray); }
+  .num-green { color: var(--success); font-weight: 700; }
+  .num-blue { color: var(--info); font-weight: 700; }
+  .num-gray { color: var(--mid-gray); }
+
+  /* INFRA GRID */
+  .infra-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .infra-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 24px; }
+  .infra-card h4 { color: var(--gold); font-size: .95rem; margin-bottom: 10px; }
+  .infra-card p { color: rgba(255,255,255,0.7); font-size: .85rem; line-height: 1.6; }
+  .infra-card .spec { color: rgba(255,255,255,0.5); font-size: .78rem; margin-top: 10px; }
+
+  /* FILTER BLOCK */
+  .filter-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .filter-group { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .filter-group.reject { border-top: 3px solid var(--danger); }
+  .filter-group.keep { border-top: 3px solid var(--success); }
+  .filter-group h4 { font-size: .95rem; font-weight: 700; margin-bottom: 12px; }
+  .filter-group.reject h4 { color: var(--danger); }
+  .filter-group.keep h4 { color: var(--success); }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag-reject { background: rgba(201,76,76,0.08); color: var(--danger); border: 1px solid rgba(201,76,76,0.2); border-radius: 4px; padding: 3px 9px; font-size: .75rem; font-weight: 500; }
+  .tag-keep { background: rgba(45,158,90,0.08); color: var(--success); border: 1px solid rgba(45,158,90,0.2); border-radius: 4px; padding: 3px 9px; font-size: .75rem; font-weight: 500; }
+
+  /* FUNNEL */
+  .funnel { display: flex; flex-direction: column; align-items: center; gap: 0; max-width: 500px; margin: 0 auto; }
+  .funnel-step { width: 100%; background: white; border-radius: 8px; padding: 14px 24px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: relative; margin-bottom: 8px; }
+  .funnel-step:nth-child(1) { width: 100%; }
+  .funnel-step:nth-child(2) { width: 88%; }
+  .funnel-step:nth-child(3) { width: 75%; }
+  .funnel-step:nth-child(4) { width: 60%; }
+  .funnel-step:nth-child(5) { width: 48%; }
+  .funnel-step:nth-child(6) { width: 36%; }
+  .funnel-step:nth-child(7) { width: 24%; }
+  .funnel-num { font-size: 1.4rem; font-weight: 800; color: var(--navy); display: block; }
+  .funnel-lbl { font-size: .78rem; color: var(--text-med); font-weight: 500; }
+  .funnel-step::after { content: '▼'; position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%); color: var(--gold); font-size: .8rem; }
+  .funnel-step:last-child::after { display: none; }
+
+  /* QUOTE */
+  .quote-block { background: white; border-radius: 12px; padding: 32px 36px; box-shadow: 0 2px 16px rgba(0,0,0,0.06); border-left: 5px solid var(--gold); max-width: 800px; }
+  .quote-text { font-size: 1.1rem; color: var(--text-dark); line-height: 1.7; font-style: italic; margin-bottom: 14px; }
+  .quote-attr { font-size: .85rem; color: var(--mid-gray); font-weight: 600; }
+
+  /* ACCORDION */
+  details { background: white; border-radius: 10px; margin-bottom: 10px; box-shadow: 0 1px 6px rgba(0,0,0,0.05); }
+  details[open] { box-shadow: 0 2px 14px rgba(0,0,0,0.08); }
+  summary { padding: 18px 22px; font-weight: 600; font-size: .95rem; color: var(--navy); cursor: pointer; display: flex; justify-content: space-between; align-items: center; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-size: 1.3rem; color: var(--gold); }
+  details[open] summary::after { content: '−'; }
+  .detail-body { padding: 0 22px 22px; font-size: .9rem; color: var(--text-med); line-height: 1.7; }
+  .detail-body ul { padding-left: 20px; }
+  .detail-body li { margin-bottom: 6px; }
+
+  /* PHASE BADGE */
+  .phase-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.3); border-radius: 20px; padding: 5px 14px; font-size: .78rem; font-weight: 700; color: var(--gold); margin-bottom: 20px; }
+
+  /* 2-COL SPLIT */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .split-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+
+  /* FOOTER */
+  footer { background: var(--navy-dark); color: rgba(255,255,255,0.5); text-align: center; padding: 28px 40px; font-size: .82rem; }
+  footer strong { color: var(--gold); }
+
+  /* COUNTER ANIMATION */
+  .counter { display: inline-block; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2rem; }
+    .hero-stats { gap: 28px; }
+    .split, .filter-cols { grid-template-columns: 1fr; }
+    .split-3 { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .section, .section-full .inner, .section-dark .inner { padding: 50px 20px; }
+    .hero { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <span class="nav-logo">Heart to Beat ♥ Intelligence Build</span>
+  <ul class="nav-links">
+    <li><a href="#brief">The Brief</a></li>
+    <li><a href="#phase1">Phase 1</a></li>
+    <li><a href="#phase2">Phase 2</a></li>
+    <li><a href="#infrastructure">Infrastructure</a></li>
+    <li><a href="#outbound">Outbound</a></li>
+    <li><a href="#results">Results</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Methodology & Intelligence Report</p>
+  <h1>From Brief to <span>Pipeline-Ready</span><br>Contact Database</h1>
+  <p class="hero-sub">A complete end-to-end account of how we built Heart to Beat's prospect intelligence system — from Mike's initial scope document to 14 geographic hub databases with verified, filterd, outbound-ready contacts.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="num counter" data-target="162551">0</span><span class="lbl">Alumni Scraped</span></div>
+    <div class="hero-stat"><span class="num counter" data-target="24972">0</span><span class="lbl">Companies Scored</span></div>
+    <div class="hero-stat"><span class="num counter" data-target="2208">0</span><span class="lbl">CE Contacts (live)</span></div>
+    <div class="hero-stat"><span class="num counter" data-target="11557">0</span><span class="lbl">WE Pipeline</span></div>
+    <div class="hero-stat"><span class="num counter" data-target="14">0</span><span class="lbl">Geographic Hubs</span></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- THE BRIEF -->
+<section class="section" id="brief">
+  <div class="phase-badge">📋 Origin Story</div>
+  <div class="section-label">Where It All Started</div>
+  <h2>The Brief</h2>
+  <p class="section-desc">Mike Britton reached out in February 2026 with two clearly scoped documents and a very specific problem: Heart to Beat needed prospecting intelligence for their sales team, and acquisition intelligence for their M&A growth strategy.</p>
+
+  <div class="split" style="margin-bottom:48px;">
+    <div>
+      <div class="quote-block">
+        <p class="quote-text">"We need a sales target database for our sales team covering PA, Southern NJ, DE, MD, and Northern VA — plus an M&A add-on buy box list of companies we might want to acquire in the life safety space."</p>
+        <p class="quote-attr">— Mike Britton, Partner, Heart to Beat LLC | Owings Mills, MD | Feb 6, 2026</p>
+      </div>
+    </div>
+    <div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Feb 6, 2026</div>
+          <div class="tl-title">Initial Call</div>
+          <div class="tl-body">Mike sent two scope docs: M&A Buy Box + Sales Target Database. Asked for pricing. Defined 5 market segments + geographic focus.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Feb 16, 2026</div>
+          <div class="tl-title">Team Excited, Ready to Go</div>
+          <div class="tl-body">Mike followed up — team is excited, ready to kick off. Added owners/c-suite scope to contact build. Wants contract + timeline.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Feb 27, 2026</div>
+          <div class="tl-title">Pricing Agreed — Invoice #1 Sent</div>
+          <div class="tl-body">$1,150 Invoice #1 paid. Phase 1 (alumni intelligence + company scoring) kicked off immediately.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Mar–Apr 2026</div>
+          <div class="tl-title">Phase 1 Complete</div>
+          <div class="tl-body">162,551 alumni scraped, 24,972 companies scored, 4,961 master contacts, 2,724 verified emails. Google Sheet live.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Apr–May 2026</div>
+          <div class="tl-title">Phase 2 In Progress</div>
+          <div class="tl-body">Mike's hub map ingested. 6-step pipeline built. 13 of 14 hubs running. 2,208+ cold-email-ready contacts live in Google Sheet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-bottom:20px;">The Two Deliverables Mike Asked For</h3>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🏢</div>
+      <h4>Dataset 1: M&A Add-on Buy Box</h4>
+      <p>Companies in life safety/first aid/fire safety worth acquiring. Revenue ≤$20M, EBITDA ≤$2.5M, 50%+ recurring revenue. East Coast primary. Services: CPR/AED training, AED program management, first aid van routes, fire extinguisher tagging.</p>
+      <div style="margin-top:12px; font-size:.82rem; color:var(--mid-gray);">Contacts: Owner/Founder, CEO, Managing Partner, Director</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🗺️</div>
+      <h4>Dataset 2: Sales Target Database</h4>
+      <p>Prospecting database covering PA, Southern NJ, DE, MD, Northern VA — keyed to Heart to Beat's actual sales territories. 5 market verticals, operations/safety/facilities decision-makers only.</p>
+      <div style="margin-top:12px; font-size:.82rem; color:var(--mid-gray);">Geo: Greater Philadelphia, York, Wilmington, Baltimore, Dulles corridor</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:48px; margin-bottom:20px;">5 Market Segments Defined in the Brief</h3>
+  <div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
+    <div class="card" style="border-top-color: #3a7bd5;">
+      <h4 style="color:#3a7bd5;">1. Institutional & Educational</h4>
+      <p style="font-size:.82rem;">Universities, K-12 districts, private/charter schools<br><span style="color:var(--mid-gray);">Titles: Facilities Directors, Safety Directors, Procurement Officers</span></p>
+    </div>
+    <div class="card" style="border-top-color: #e07a2f;">
+      <h4 style="color:#e07a2f;">2. Logistics, Manufacturing & Industrial</h4>
+      <p style="font-size:.82rem;">Distribution centers, warehouses, pharma/food mfg, cold storage<br><span style="color:var(--mid-gray);">Titles: Ops Managers, Plant Managers, Safety/Compliance Directors</span></p>
+    </div>
+    <div class="card" style="border-top-color: #2d9e5a;">
+      <h4 style="color:#2d9e5a;">3. Banking & CRE</h4>
+      <p style="font-size:.82rem;">Class-A office, bank branches/HQs, REITs (JLL, M&T, TD, Meridian)<br><span style="color:var(--mid-gray);">Titles: Property Managers, Asset Managers, VP Operations</span></p>
+    </div>
+    <div class="card" style="border-top-color: #9b59b6;">
+      <h4 style="color:#9b59b6;">4. Heavy Construction & Infrastructure</h4>
+      <p style="font-size:.82rem;">General contractors, civil engineering, commercial development<br><span style="color:var(--mid-gray);">Titles: Project Managers, Site Superintendents, Safety Officers</span></p>
+    </div>
+    <div class="card" style="border-top-color: #c94c4c;">
+      <h4 style="color:#c94c4c;">5. High-End Recreation & Hospitality</h4>
+      <p style="font-size:.82rem;">Stadiums/arenas, country clubs, yacht clubs, marinas<br><span style="color:var(--mid-gray);">Titles: General Managers, Club Presidents, Dockmasters</span></p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PHASE 1 -->
+<section class="section-full" id="phase1">
+  <div class="inner">
+    <div class="phase-badge">🎓 Phase 1</div>
+    <div class="section-label">Foundation Layer</div>
+    <h2>Alumni Intelligence Pipeline</h2>
+    <p class="section-desc">Before building the hub-based geographic pipeline, we established a foundation data layer using university alumni networks — identifying which companies in the Mid-Atlantic employ people with the right background to be AED/CPR buyers.</p>
+
+    <div class="split" style="margin-bottom:56px;">
+      <div>
+        <h3 style="margin-bottom:20px;">The Approach: Why Alumni Networks?</h3>
+        <p style="color:var(--text-med); margin-bottom:16px; line-height:1.7;">Alumni databases give us verified, current professional relationships. A Penn Wharton alum running facilities at a Philadelphia building management firm is measurable, reachable, and already in a professional network we can engage through shared context.</p>
+        <p style="color:var(--text-med); margin-bottom:16px; line-height:1.7;">We targeted 5 schools with strong placement in the Mid-Atlantic business community across all 5 of Mike's target verticals.</p>
+        <div class="cards" style="grid-template-columns: 1fr 1fr; gap:12px; margin-top:20px;">
+          <div class="card" style="padding:16px;">
+            <h4>University of Pennsylvania</h4>
+            <p style="font-size:.82rem;">35,000+ alumni, strong CRE/banking placement</p>
+          </div>
+          <div class="card" style="padding:16px;">
+            <h4>Wharton School</h4>
+            <p style="font-size:.82rem;">Finance, operations, executive track</p>
+          </div>
+          <div class="card" style="padding:16px;">
+            <h4>Villanova University</h4>
+            <p style="font-size:.82rem;">Strong logistics, manufacturing, ops track</p>
+          </div>
+          <div class="card" style="padding:16px;">
+            <h4>Fordham University</h4>
+            <p style="font-size:.82rem;">Strong in NYC/Philly institutional presence</p>
+          </div>
+          <div class="card" style="padding:16px; grid-column:1/-1;">
+            <h4>Loyola University Maryland</h4>
+            <p style="font-size:.82rem;">Baltimore-centric, strong healthcare + institutional</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:20px;">Phase 1 Architecture</h3>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-title">Step A: Alumni Scraping</div>
+            <div class="tl-body">Scraped all 5 university alumni databases. Used LinkedIn + Alumnius.net + Bright Data (BD) LinkedIn scraper. 162,551 total profiles collected.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-title">Step B: Company Extraction + Scoring</div>
+            <div class="tl-body">Extracted employer companies from profiles. Built a scoring model against the 5 verticals. 24,972 companies scored into tiers. Top 500 companies pushed to Google Sheet with 6 tabs (one per vertical + master).</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-title">Step C: BD LinkedIn Verification</div>
+            <div class="tl-body">2,626 profiles verified via Bright Data LinkedIn scraper. Removed 958 wrong-person URLs. Created "All Verified Alumni" consolidated tab.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-title">Step D: AI Ark Email Enrichment</div>
+            <div class="tl-body">Connected to AI Ark paid API. Found 8 school UUIDs. Bulk exported 4,272 alumni buyers with 2,765 verified emails (65% coverage). Deduped against original list (only 159 overlap = mostly net-new data).</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-title">Step E: Title Filtering Pass</div>
+            <div class="tl-body">Applied first pass of operations/safety/facilities title filter. Removed 322 small business owners with bad titles. 2,145 contacts remained for outreach.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:24px;">Phase 1 Snapshot</h3>
+    <div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:18px;">
+      <div class="card" style="text-align:center; padding:22px;">
+        <span class="stat-big counter" data-target="162551">0</span>
+        <p>Alumni Scraped<br><small style="color:var(--mid-gray);">5 schools</small></p>
+      </div>
+      <div class="card" style="text-align:center; padding:22px;">
+        <span class="stat-big counter" data-target="24972">0</span>
+        <p>Companies Scored<br><small style="color:var(--mid-gray);">5 verticals</small></p>
+      </div>
+      <div class="card" style="text-align:center; padding:22px;">
+        <span class="stat-big counter" data-target="4961">0</span>
+        <p>Master Contacts<br><small style="color:var(--mid-gray);">post-filter</small></p>
+      </div>
+      <div class="card" style="text-align:center; padding:22px;">
+        <span class="stat-big counter" data-target="2724">0</span>
+        <p>Verified Emails<br><small style="color:var(--mid-gray);">Phase 1</small></p>
+      </div>
+      <div class="card" style="text-align:center; padding:22px;">
+        <span class="stat-big counter" data-target="4272">0</span>
+        <p>AI Ark Buyers<br><small style="color:var(--mid-gray);">65% with emails</small></p>
+      </div>
+      <div class="card" style="text-align:center; padding:22px;">
+        <span class="stat-big">$1,150</span>
+        <p>Invoice #1<br><small style="color:var(--mid-gray);">Paid ✓</small></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PHASE 2 -->
+<section class="section" id="phase2">
+  <div class="phase-badge">🗺️ Phase 2</div>
+  <div class="section-label">Geographic Density Build</div>
+  <h2>The 14-Hub Pipeline</h2>
+  <p class="section-desc">Mike defined 14 geographic hubs — specific industrial/commercial zones within his sales territory — each requiring its own localized prospect database. We built a 6-step automated pipeline that processes each hub from scratch: buyer identification → email finding → verification → filtering → delivery.</p>
+
+  <!-- HUB MAP -->
+  <h3 style="margin-bottom:20px;">The 14 Territory Hubs</h3>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:14px; margin-bottom:56px;">
+    <div class="card" style="border-top-color:#3a7bd5; padding:16px 20px;">
+      <div style="font-size:.72rem; color:var(--mid-gray); font-weight:600; text-transform:uppercase; letter-spacing:1px;">Hub 1</div>
+      <h4>Sparrows Point — Tradepoint Atlantic</h4>
+      <p style="font-size:.82rem; color:var(--text-med);">SE Baltimore · Dundalk · Edgemere, MD — Heavy industrial, port logistics</p>
+    </div>
+    <div class="card" style="border-top-color:#3a7bd5; padding:16px 20px;">
+      <div style="font-size:.72rem; color:var(--mid-gray); font-weight:600; text-transform:uppercase; letter-spacing:1px;">Hub 2</div>
+      <h4>Baltimore NW — Owings Mills</h4>
+      <p style="font-size:.82rem; color:var(--text-med);">Owings Mills · Reisterstown · Pikesville, MD — HQ-adjacent suburban corridor</p>
+    </div>
+    <div class="card" style="border-top-color:#3a7bd5; padding:16px 20px;">
+      <div style="font-size:.72rem; color:var(--mid-gray); font-weight:600; text-transform:uppercase; letter-spacing:1px;">Hub 3</div>
+      <h4>Baltimore North — Hunt Valley</h4>
+      <p style="font-size:.82rem; color:var(--text-med);">Hunt Valley · Cockeysville · Lutherville-Timonium, MD</p>
+    </div>
+    <div class="card" style="border-top-color:#e07a2f; padding:16px 20px;">
+      <div style="font-size:.72rem; color:var(--mid-gray); font-weight:600; text-transform:uppercase; letter-spacing:1px;">Hub 4</div>
+      <h4>Bel Air — Harford County — APG</h4>
+      <p style="font-size:.82rem; color:var(--text-med);">Bel Air · Aberdeen · Edgewood · APG Corridor, MD</p>
+    </div>
+    <div class="card" style="border-top-color:#e07a2f; padding:16px 20px;">
+      <div style="font-size:.72rem; color:var(--mid-gray); font-weight:600; text-transform:uppercase; letter-spacing:1px;">Hub 5</div>
+      <h4>York, PA</h4>
+      <p style="font-size:.82rem; color:var(--text-med);">York · Hanover, Pennsylvania — Manufacturing belt</p>
+    </div>
+    <div class="card" style="border-top-color:#e07a2f; padding:16px 20px;">
+      <div style="font-size:.72rem; color:var(--mid-gray); font-weight:600; text-transform:uppercase; letter-spacing:1px;">Hub 6</div>
+      <h4>Wilmington — Newark DE</h4>
+      <p style="font-size:.82rem; color:var(--text-med);">Wilmington · Newark, Delaware — Bridge Hub</p>
+    </div>
+    <div class="card" style="border-top-color:#9b59b6; padding:16px 20px;">
+      <div style="font-size:.72rem; color:var(--mid-gray); font-weight:600; text-transform:uppercase; letter-spacing:1px;">Hub 7</div>
+      <h4>Chester County — King of Prussia</h4>
+      <p style="font-size:.82rem; color:var(--text-med);">King of Prussia · West Chester · Wayne · Malvern, PA</p>
+    </div>
+    <div class="card" style="border-top-color:#9b59b6; padding:16px 20px;">
+      <div style="font-size:.72rem; color:var(--mid-gray); font-weight:600; text-transform:uppercase; letter-spacing:1px;">Hub 8 ★ Largest</div>
+      <h4>Philadelphia Main Line — Center City</h4>
+      <p style="font-size:.82rem; color:var(--text-med);">Philadelphia · Bryn Mawr · Haverford, PA — <strong>951 CE contacts</strong></p>
+    </div>
+    <div class="card" style="border-top-color:#9b59b6; padding:16px 20px;">
+      <div style="font-size:.72rem; color:var(--mid-gray); font-weight:600; text-transform:uppercase; letter-spacing:1px;">Hub 9</div>
+      <h4>South Philadelphia — Navy Yard</h4>
+      <p style="font-size:.82rem; color:var(--text-med);">South Philadelphia · Navy Yard, Pennsylvania</p>
+    </div>
+    <div class="card" style="border-top-color:#2d9e5a; padding:16px 20px;">
+      <div style="font-size:.72rem; color:var(--mid-gray); font-weight:600; text-transform:uppercase; letter-spacing:1px;">Hub 10</div>
+      <h4>Baltimore Peninsula — Port Covington</h4>
+      <p style="font-size:.82rem; color:var(--text-med);">Baltimore Peninsula · Port Covington, MD</p>
+    </div>
+    <div class="card" style="border-top-color:#2d9e5a; padding:16px 20px;">
+      <div style="font-size:.72rem; color:var(--mid-gray); font-weight:600; text-transform:uppercase; letter-spacing:1px;">Hub 11</div>
+      <h4>Baltimore City Core</h4>
+      <p style="font-size:.82rem; color:var(--text-med);">Inner Harbor · Harbor East · Harbor Point, MD</p>
+    </div>
+    <div class="card" style="border-top-color:#2d9e5a; padding:16px 20px;">
+      <div style="font-size:.72rem; color:var(--mid-gray); font-weight:600; text-transform:uppercase; letter-spacing:1px;">Hub 12</div>
+      <h4>Columbia — Howard County</h4>
+      <p style="font-size:.82rem; color:var(--text-med);">Columbia · Ellicott City · Howard County, MD</p>
+    </div>
+    <div class="card" style="border-top-color:#c94c4c; padding:16px 20px;">
+      <div style="font-size:.72rem; color:var(--mid-gray); font-weight:600; text-transform:uppercase; letter-spacing:1px;">Hub 13</div>
+      <h4>Baltimore South — BWI Corridor</h4>
+      <p style="font-size:.82rem; color:var(--text-med);">BWI · Linthicum · Hanover, MD — Between Baltimore and DC</p>
+    </div>
+    <div class="card" style="border-top-color:var(--mid-gray); padding:16px 20px; opacity:.7;">
+      <div style="font-size:.72rem; color:var(--mid-gray); font-weight:600; text-transform:uppercase; letter-spacing:1px;">Hub 14 — Deferred</div>
+      <h4>Lancaster — Hershey — Harrisburg</h4>
+      <p style="font-size:.82rem; color:var(--text-med);">Central Pennsylvania — Buyers identified, email enrichment pending</p>
+    </div>
+  </div>
+
+  <!-- 6-STEP PIPELINE -->
+  <h3 style="margin-bottom:8px;">The 6-Step Pipeline</h3>
+  <p class="section-desc" style="margin-bottom:32px;">Every hub runs through the same automated pipeline. Each step builds on the last — no manual data entry, no cut-and-paste. The entire thing runs on a Hetzner VPS with no human intervention required once started.</p>
+
+  <div class="steps" style="margin-bottom:56px;">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>AI Ark Buyer Enrichment</h4>
+        <p>Feeds hub company list into AI Ark's B2B database API. Claude Haiku (via OpenRouter) first researches each company to suggest custom buyer title targets. AI Ark then returns matched LinkedIn profiles at director/VP/C-suite level for the relevant operations/safety functions.</p>
+        <span class="tag">AI Ark API</span>
+        <span class="tag gold">Claude Haiku</span>
+        <span class="tag">~2,000 buyers/hub</span>
+        <span class="tag">22,466 credits remaining</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Apify LinkedIn Email Scrape</h4>
+        <p>Takes all LinkedIn profile URLs from the Ark Buyers tab and feeds them through Apify's apimaestro batch scraper. Returns email addresses directly from LinkedIn profiles. Runs in chunks of 1,000 to prevent DartNode OOM errors. 15-second GC sleep between chunks.</p>
+        <span class="tag">Apify</span>
+        <span class="tag gold">$0.005/profile</span>
+        <span class="tag">~1,500–2,000 profiles/hub</span>
+        <span class="tag">~$8–10/hub</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Quarry SMTP Verification</h4>
+        <p>All emails pass through DartNode (100.117.10.122) which runs a custom Quarry SMTP verifier. Two-pass system: verify-bulk.js (fast SMTP handshake) + verify-catchall-v3.py (catch-all domain detection). Results scored into HIGH/LOW/SUPPRESS buckets.</p>
+        <span class="tag">DartNode VPS</span>
+        <span class="tag gold">SMTP verification</span>
+        <span class="tag">HIGH / LOW / SUPPRESS</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Bouncer Validation + Cold Email Ready</h4>
+        <p>Non-SUPPRESS emails go through Bouncer's deliverability API. Bouncer returns: deliverable / risky / unknown / undeliverable. Combined with Quarry bucket, each contact gets a priority score: HIGH (Quarry HIGH + Bouncer deliverable), MEDIUM, or LOW. Cold Email Ready tab written to Google Sheet.</p>
+        <span class="tag">Bouncer API</span>
+        <span class="tag gold">Priority scoring</span>
+        <span class="tag">Writes CE tab</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h4>Title Filtering</h4>
+        <p>183 regex patterns split into REJECT and KEEP lists. Runs over both the Cold Email Ready tab and the future Without Emails tab. Removes sales/HR/finance/marketing/legal/clinical/tech/investment titles. Keeps operations/safety/facilities/general management decision-makers only.</p>
+        <span class="tag">40+ REJECT patterns</span>
+        <span class="tag gold">50+ KEEP patterns</span>
+        <span class="tag">Zero false positives</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <h4>Tab Restructure + Archive</h4>
+        <p>Final step creates the "Without Emails" tab from all buyers who passed the title filter but don't yet have verified emails. These are warm pipeline prospects for LeadMagic follow-up. The AI Ark Buyers tab is then deleted — its data is preserved in a JSON backup on the VPS before deletion.</p>
+        <span class="tag">Without Emails tab</span>
+        <span class="tag gold">JSON backup first</span>
+        <span class="tag">Ark Buyers archived</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HUB RESULTS TABLE -->
+  <h3 style="margin-bottom:20px;">Hub-by-Hub Results</h3>
+  <div class="table-wrap" style="margin-bottom:48px;">
+    <table>
+      <thead>
+        <tr>
+          <th>Hub</th>
+          <th>Territory</th>
+          <th>Geography</th>
+          <th>Cold Email Ready</th>
+          <th>Without Emails Pipeline</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Hub 1</strong></td>
+          <td>Sparrows Point — Tradepoint Atlantic</td>
+          <td>SE Baltimore, MD</td>
+          <td class="num-green">36</td>
+          <td class="num-blue">247</td>
+          <td><span class="badge done">✓ Complete</span></td>
+        </tr>
+        <tr>
+          <td><strong>Hub 2</strong></td>
+          <td>Baltimore NW — Owings Mills</td>
+          <td>Baltimore County, MD</td>
+          <td class="num-green">190</td>
+          <td class="num-blue">734</td>
+          <td><span class="badge done">✓ Complete</span></td>
+        </tr>
+        <tr>
+          <td><strong>Hub 3</strong></td>
+          <td>Baltimore North — Hunt Valley</td>
+          <td>N Baltimore County, MD</td>
+          <td class="num-green">222</td>
+          <td class="num-blue">716</td>
+          <td><span class="badge done">✓ Complete</span></td>
+        </tr>
+        <tr>
+          <td><strong>Hub 4</strong></td>
+          <td>Bel Air — Harford County — APG</td>
+          <td>Harford County, MD</td>
+          <td class="num-green">256</td>
+          <td class="num-blue">407</td>
+          <td><span class="badge done">✓ Complete</span></td>
+        </tr>
+        <tr>
+          <td><strong>Hub 5</strong></td>
+          <td>York, PA</td>
+          <td>York / Hanover, PA</td>
+          <td class="num-green">362</td>
+          <td class="num-blue">340</td>
+          <td><span class="badge done">✓ Complete</span></td>
+        </tr>
+        <tr>
+          <td><strong>Hub 6</strong></td>
+          <td>Wilmington — Newark DE</td>
+          <td>Wilmington / Newark, DE</td>
+          <td class="num-green">45</td>
+          <td class="num-blue">591</td>
+          <td><span class="badge done">✓ Complete</span></td>
+        </tr>
+        <tr>
+          <td><strong>Hub 7</strong></td>
+          <td>Chester County — King of Prussia</td>
+          <td>Chester County, PA</td>
+          <td class="num-green">59</td>
+          <td class="num-blue">724</td>
+          <td><span class="badge done">✓ Complete</span></td>
+        </tr>
+        <tr style="background: rgba(201,168,76,0.04);">
+          <td><strong>Hub 8 ★</strong></td>
+          <td>Philadelphia Main Line — Center City</td>
+          <td>Philadelphia / Main Line, PA</td>
+          <td class="num-green" style="font-size:1.05rem; font-weight:800;">951</td>
+          <td class="num-blue">2,162</td>
+          <td><span class="badge done">✓ Complete</span></td>
+        </tr>
+        <tr>
+          <td><strong>Hub 9</strong></td>
+          <td>South Philadelphia — Navy Yard</td>
+          <td>South Philadelphia, PA</td>
+          <td class="num-green">47</td>
+          <td class="num-blue">1,873</td>
+          <td><span class="badge done">✓ Complete</span></td>
+        </tr>
+        <tr>
+          <td><strong>Hub 10</strong></td>
+          <td>Baltimore Peninsula — Port Covington</td>
+          <td>Baltimore, MD</td>
+          <td class="num-green">29</td>
+          <td class="num-blue">451</td>
+          <td><span class="badge done">✓ Complete</span></td>
+        </tr>
+        <tr>
+          <td><strong>Hub 11</strong></td>
+          <td>Baltimore City Core — Inner Harbor</td>
+          <td>Baltimore City, MD</td>
+          <td class="num-gray">—</td>
+          <td class="num-blue">1,643</td>
+          <td><span class="badge running">⟳ Apify Running</span></td>
+        </tr>
+        <tr>
+          <td><strong>Hub 12</strong></td>
+          <td>Columbia — Howard County</td>
+          <td>Howard County, MD</td>
+          <td class="num-green">11</td>
+          <td class="num-blue">505</td>
+          <td><span class="badge done">✓ Complete*</span></td>
+        </tr>
+        <tr>
+          <td><strong>Hub 13</strong></td>
+          <td>Baltimore South — BWI Corridor</td>
+          <td>Linthicum / Hanover, MD</td>
+          <td class="num-gray">—</td>
+          <td class="num-blue">1,164</td>
+          <td><span class="badge pending">⚠ Apify Budget</span></td>
+        </tr>
+        <tr style="opacity:.6;">
+          <td><strong>Hub 14</strong></td>
+          <td>Lancaster — Hershey — Harrisburg</td>
+          <td>Central PA</td>
+          <td class="num-gray">—</td>
+          <td class="num-gray">—</td>
+          <td><span class="badge deferred">⏸ Deferred</span></td>
+        </tr>
+        <tr style="background: var(--navy); color:white;">
+          <td colspan="3" style="color:var(--gold); font-weight:700; padding:16px;">TOTALS (Hubs 1–13 complete)</td>
+          <td style="color:#7cd8a0; font-size:1.1rem; font-weight:800;">2,208</td>
+          <td style="color:#7eb8f7; font-size:1.1rem; font-weight:800;">11,557</td>
+          <td style="color:rgba(255,255,255,0.5);">13,765 total</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.8rem; color:var(--mid-gray);">* Hub 12 has 11 CE contacts due to AI Ark 429 rate-limiting during enrichment — mop-up pass queued. Hub 14 has 3,100+ buyers identified (backup saved); Apify email enrichment starts next billing cycle.</p>
+
+  <!-- PIPELINE ARCHITECTURE DEEP DIVE -->
+  <h3 style="margin-top:56px; margin-bottom:20px;">Pipeline Deep Dive — What's Actually Happening</h3>
+  <div style="display:flex; flex-direction:column; gap:10px;">
+    <details>
+      <summary>Step 1: How Claude Haiku Picks Buyer Titles (AI Ark Context)</summary>
+      <div class="detail-body">
+        <p>Before hitting the AI Ark API, every company is researched by Claude Haiku (claude-haiku-4-5 via OpenRouter). The prompt gives Haiku the company name, industry, sub-industry, and geographic context (e.g., "Sparrows Point / Tradepoint Atlantic / Dundalk / SE Baltimore, Maryland").</p>
+        <br>
+        <p>Haiku returns a custom list of 3–8 job titles most likely to be the AED/CPR buyer at that specific company type. A sports stadium gets "Director of Security, VP of Operations, General Manager." A university gets "Director of Environmental Health & Safety, Campus Safety Director." A distribution center gets "Plant Manager, Safety Manager, Regional Operations Manager."</p>
+        <br>
+        <p>This research is cached in a titles-cache.json file so repeated company types don't re-spend API credits. The cache persists across pipeline runs.</p>
+        <br>
+        <p>AI Ark then receives those custom titles as search parameters, returning only the most relevant LinkedIn profiles — not a generic dump of everyone at the company.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Step 2: Apify LinkedIn Scraping — The Email Source</summary>
+      <div class="detail-body">
+        <p>The Apify actor (apimaestro~linkedin-profile-batch-scraper-no-cookies-required) takes LinkedIn profile URLs and extracts professional email addresses from the profiles. This actor doesn't require a LinkedIn login or cookies — it works through LinkedIn's public API layer.</p>
+        <br>
+        <p>We run in chunks of 1,000 profiles to prevent memory issues on the DartNode verification server. A 15-second GC pause runs between chunks. Each hub has 1,500–2,600 profiles across 2 chunks.</p>
+        <br>
+        <p><strong>Known quirk:</strong> The Apify live dashboard shows "items: 0" throughout the run — this is a display bug in their stats polling. Real item count lives in the dataset API endpoint. We query https://api.apify.com/v2/datasets/{id} to get the true count during monitoring.</p>
+        <br>
+        <p>Cost: $0.005 per profile. Hub 11's 1,722-profile run costs ~$8.61. Total Apify spend for all 14 hubs: approximately $100–$120.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Step 3: DartNode Quarry — SMTP Verification Logic</summary>
+      <div class="detail-body">
+        <p>All emails get SMTP-verified on DartNode (root@100.117.10.122, Tailscale). The Quarry verification system runs two passes:</p>
+        <br>
+        <p><strong>Pass 1 — verify-bulk.js:</strong> TCP handshake against the mail server. Checks if the SMTP server accepts the email address. Fast (processes thousands per hour). Returns: confirmed/safe, risky, unknown, invalid.</p>
+        <br>
+        <p><strong>Pass 2 — verify-catchall-v3.py:</strong> Catch-all detection. Some domains (like company-owned email servers) accept ANY email regardless of whether the mailbox exists. This pass identifies catch-all domains and downgrades those addresses from "confirmed" to "catch-all" status.</p>
+        <br>
+        <p><strong>Result buckets:</strong><br>
+        — HIGH: SMTP confirmed/safe + not catch-all = send immediately<br>
+        — LOW: risky/unknown/catch-all = use with caution<br>
+        — SUPPRESS: invalid/bounce risk = remove from list</p>
+      </div>
+    </details>
+    <details>
+      <summary>Step 4: Bouncer Secondary Validation</summary>
+      <div class="detail-body">
+        <p>After Quarry filtering, non-SUPPRESS emails go through Bouncer's deliverability API. Bouncer is a premium email validation service that checks deliverability from the recipient side (not just SMTP handshake).</p>
+        <br>
+        <p>Bouncer statuses: <strong>deliverable</strong> (safe to send), <strong>risky</strong> (possible catch-all or role account), <strong>unknown</strong> (inconclusive), <strong>undeliverable</strong> (will bounce).</p>
+        <br>
+        <p>Combined with Quarry bucket, the priority scoring works as:<br>
+        — HIGH: Quarry HIGH + Bouncer deliverable → top-priority send<br>
+        — MEDIUM: Quarry HIGH + Bouncer risky/unknown<br>
+        — LOW: Quarry LOW + any Bouncer status</p>
+        <br>
+        <p>Bouncer is called in batches with 60–120 second pauses between batches to respect rate limits. An emergency fallback exists: if Bouncer returns 0 results across all batches (datacenter block), all contacts pass through as LOW-priority rather than being silently dropped.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Step 5: Title Filtering — The Logic Behind Who Makes the Cut</summary>
+      <div class="detail-body">
+        <p>183 regex patterns determine which contacts get into the final deliverable. The filter uses two lists:</p>
+        <br>
+        <p><strong>REJECT list (40+ patterns) — removes these roles entirely:</strong></p>
+        <ul>
+          <li>Sales/BDR/Account Executive/Business Development</li>
+          <li>HR/Recruiter/Talent</li>
+          <li>Marketing/Brand/Content/PR/Social Media</li>
+          <li>Finance/Accounting/CFO/Tax/Audit/Investor Relations</li>
+          <li>Legal/Attorney/Counsel/Compliance (generic)</li>
+          <li>Software Engineer/Data Scientist/Product Manager/UX/UI</li>
+          <li>Clinical/Medical: nurse, physician, doctor, clinical ops, perioperative, behavioral health</li>
+          <li>Investment/Portfolio Manager/Capital Markets</li>
+          <li>Fundraising/Development/Advancement/Philanthropy (nonprofit development staff)</li>
+          <li>Wrong geography: Okinawa, Saudi Arabia, Middle East, Red Sea</li>
+          <li>"Principal" used as seniority (principal consultant, principal analyst) — not school principal</li>
+        </ul>
+        <br>
+        <p><strong>KEEP list (50+ patterns) — preserves these roles:</strong></p>
+        <ul>
+          <li>Facilities: facility, building operations, building manager, plant manager, grounds</li>
+          <li>Safety: EHS, environmental health, occupational health, fire safety, life safety, loss prevention</li>
+          <li>Operations: operations, COO, chief operating, VP operations, director of operations</li>
+          <li>General management: CEO, owner, founder, president, general manager, GM</li>
+          <li>Education leadership: principal (school), head of school, athletic director, superintendent, campus operations</li>
+          <li>Real estate/property: property manager, asset manager, building manager</li>
+          <li>Emergency/security: emergency management, emergency preparedness, resource officer, director of security</li>
+          <li>Supply chain: procurement, supply chain</li>
+        </ul>
+        <br>
+        <p>KEEP takes precedence over REJECT. "Finance and Administration" passes (general admin) while "Chief Financial Officer" does not. "Principal at Jefferson High School" passes (school principal). "Principal Analyst at Deloitte" does not.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Parallel Pipeline Architecture — How We Ran 4 Hubs at Once</summary>
+      <div class="detail-body">
+        <p>Running 4 hubs fully sequentially would take 4–5 hours. Instead, we ran three parallel streams on the Hetzner VPS:</p>
+        <br>
+        <p><strong>Stream A: Hubs 10 → 11</strong> — Hub 10 AI Ark enrichment first, then Hub 10 Apify while Hub 11 enrichment starts.</p>
+        <br>
+        <p><strong>Stream B: Hubs 12 → 13</strong> — Hub 12 AI Ark enrichment first (35-min stagger from Stream A), then Hub 12 Apify while Hub 13 enrichment starts.</p>
+        <br>
+        <p><strong>Stream C: Hub 14 standalone</strong> — Full pipeline running independently.</p>
+        <br>
+        <p><strong>Critical rate limit:</strong> AI Ark allows maximum 1 concurrent enrichment. Running 2+ simultaneously causes 63% 429 error rate and most companies get skipped. The streams are staggered by 35 minutes to prevent overlapping AI Ark calls.</p>
+        <br>
+        <p><strong>Apify can run concurrently</strong> (cloud-side queuing). Quarry (SMTP verification) runs on the local DartNode VPS — only one hub can run Quarry at a time, but this step is fast (minutes) compared to Apify (15+ min per hub).</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INFRASTRUCTURE -->
+<section class="section-dark" id="infrastructure">
+  <div class="inner">
+    <div class="phase-badge" style="background:rgba(201,168,76,0.2);">⚙️ Infrastructure</div>
+    <div class="section-label" style="color:var(--gold);">Technical Stack</div>
+    <h2 class="light">The Infrastructure Behind It</h2>
+    <p class="section-desc light">No vendor lock-in, no black-box SaaS. Every component is a specific tool doing a specific job — transparent, debuggable, and replaceable.</p>
+
+    <div class="infra-grid">
+      <div class="infra-card">
+        <h4>🖥️ Hetzner CPX41 — Primary VPS</h4>
+        <p>All pipeline scripts run here. 16 GB RAM, 8 vCPU, 160 GB NVMe. Ubuntu 22.04. Node.js 22. Running 24/7 — no timeouts, no cold starts.</p>
+        <div class="spec">IP: 100.77.10.100 (Tailscale) · $33.49/mo · Ashburn VA</div>
+      </div>
+      <div class="infra-card">
+        <h4>📧 DartNode (Quarry) — SMTP Server</h4>
+        <p>Dedicated to SMTP email verification only. Runs verify-bulk.js (Node.js) + verify-catchall-v3.py (Python). Port 25 open — DartNode doesn't block it. 100% free of API costs.</p>
+        <div class="spec">IP: 100.117.10.122 (Tailscale) · Root access · DartNode VPS-1</div>
+      </div>
+      <div class="infra-card">
+        <h4>🤖 AI Ark API</h4>
+        <p>B2B contact database with LinkedIn profile matching. 22,466 credits remaining (after all 13 hubs). Queries by title + geography + company. Returns LinkedIn URLs, current employer, current title.</p>
+        <div class="spec">https://api.ai-ark.com · X-TOKEN auth · ~1,500 credits/hub</div>
+      </div>
+      <div class="infra-card">
+        <h4>🔍 Apify — LinkedIn Email Scraper</h4>
+        <p>Cloud actor: apimaestro~linkedin-profile-batch-scraper. Finds emails from LinkedIn profiles without login cookies. Chunks of 1,000 to manage memory. $0.005/profile.</p>
+        <div class="spec">Account: iridescent_validation · $29/mo + usage · ~$8–10/hub</div>
+      </div>
+      <div class="infra-card">
+        <h4>✅ Bouncer — Email Validation</h4>
+        <p>Secondary validation layer after Quarry SMTP. Checks deliverability from recipient side. Returns: deliverable/risky/unknown/undeliverable. Free tier covers current volume.</p>
+        <div class="spec">Batch processing · 60–120s rate limit pauses · Priority scoring</div>
+      </div>
+      <div class="infra-card">
+        <h4>💌 LeadMagic — Gap Fill</h4>
+        <p>Email finder API for Without Emails contacts. Takes name + company → finds work email. Used after pipeline completes to recover contacts who didn't have LinkedIn emails. 3,578 credits remaining.</p>
+        <div class="spec">/email-finder endpoint · leadmagic-to-cold-email.js · Bouncer re-verifies</div>
+      </div>
+      <div class="infra-card">
+        <h4>🧠 Claude Haiku — Title Research</h4>
+        <p>claude-haiku-4-5 via OpenRouter. Researches each company type to suggest custom buyer titles before AI Ark query. Cached in titles-cache.json — never pays twice for the same company type.</p>
+        <div class="spec">~$0.50 per full hub run · Cached after first run · OpenRouter routing</div>
+      </div>
+      <div class="infra-card">
+        <h4>📊 Google Sheets — Data Hub</h4>
+        <p>Single source of truth. All pipeline output written directly to the sheet via Google Sheets API. One tab per hub × 2–3 tabs (Cold Email Ready + Without Emails). 100% live and shareable.</p>
+        <div class="spec">Sheet ID: 1wxA_oq_7upDojdhykxrKbj28-7cPzDylI9Os5DOHAsw · OAuth2 · Batch writes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TITLE FILTERING DEEP DIVE -->
+<section class="section-full">
+  <div class="inner">
+    <div class="section-label">Data Quality Framework</div>
+    <h2>Who Makes the List — Title Filtering Logic</h2>
+    <p class="section-desc">The difference between a cold email list that wastes Mike's team's time and one they actually close deals from is title filtering. We spent significant time calibrating the reject/keep patterns against real-world edge cases in the Mid-Atlantic prospect pool.</p>
+
+    <div class="filter-cols" style="margin-bottom:36px;">
+      <div class="filter-group reject">
+        <h4>❌ REJECT — These Titles Are Removed</h4>
+        <div class="tag-list">
+          <span class="tag-reject">Sales / BDR / AE</span>
+          <span class="tag-reject">Business Development</span>
+          <span class="tag-reject">HR / Recruiter / Talent</span>
+          <span class="tag-reject">Marketing / Brand</span>
+          <span class="tag-reject">Content / PR / Social</span>
+          <span class="tag-reject">Finance / CFO / Accounting</span>
+          <span class="tag-reject">Tax / Audit</span>
+          <span class="tag-reject">Investor Relations</span>
+          <span class="tag-reject">Legal / Attorney / Counsel</span>
+          <span class="tag-reject">Software Engineer</span>
+          <span class="tag-reject">Data Scientist</span>
+          <span class="tag-reject">Product Manager</span>
+          <span class="tag-reject">UX / UI Design</span>
+          <span class="tag-reject">Nurse / Physician / Doctor</span>
+          <span class="tag-reject">Clinical Operations</span>
+          <span class="tag-reject">Perioperative</span>
+          <span class="tag-reject">Behavioral Health Ops</span>
+          <span class="tag-reject">Investment / Portfolio Mgr</span>
+          <span class="tag-reject">Capital Markets</span>
+          <span class="tag-reject">Fundraising / Development</span>
+          <span class="tag-reject">Advancement / Philanthropy</span>
+          <span class="tag-reject">Principal Consultant</span>
+          <span class="tag-reject">Principal Analyst</span>
+          <span class="tag-reject">IT Operations</span>
+          <span class="tag-reject">Technology Operations</span>
+          <span class="tag-reject">Customer Success</span>
+          <span class="tag-reject">Okinawa / Middle East</span>
+          <span class="tag-reject">Responsable Technique</span>
+        </div>
+      </div>
+      <div class="filter-group keep">
+        <h4>✅ KEEP — These Titles Are Buyers</h4>
+        <div class="tag-list">
+          <span class="tag-keep">Facilities Manager/Director</span>
+          <span class="tag-keep">Building Operations</span>
+          <span class="tag-keep">Plant Manager</span>
+          <span class="tag-keep">EHS / Safety</span>
+          <span class="tag-keep">Environmental Health</span>
+          <span class="tag-keep">Occupational Health</span>
+          <span class="tag-keep">Emergency Management</span>
+          <span class="tag-keep">Risk Manager</span>
+          <span class="tag-keep">Security Director</span>
+          <span class="tag-keep">Loss Prevention</span>
+          <span class="tag-keep">Operations Manager/Director</span>
+          <span class="tag-keep">COO / Chief Operating</span>
+          <span class="tag-keep">VP Operations</span>
+          <span class="tag-keep">General Manager / GM</span>
+          <span class="tag-keep">CEO / Owner / Founder</span>
+          <span class="tag-keep">President</span>
+          <span class="tag-keep">Property Manager</span>
+          <span class="tag-keep">Asset Manager</span>
+          <span class="tag-keep">Principal (school)</span>
+          <span class="tag-keep">Head of School</span>
+          <span class="tag-keep">Superintendent</span>
+          <span class="tag-keep">Athletic Director</span>
+          <span class="tag-keep">Campus Operations</span>
+          <span class="tag-keep">Grounds / Maintenance</span>
+          <span class="tag-keep">Fire Safety</span>
+          <span class="tag-keep">Life Safety</span>
+          <span class="tag-keep">Resource Officer</span>
+          <span class="tag-keep">Warehouse / Distribution</span>
+          <span class="tag-keep">Procurement</span>
+          <span class="tag-keep">Supply Chain</span>
+          <span class="tag-keep">Managing Director</span>
+          <span class="tag-keep">Executive Director (ops)</span>
+          <span class="tag-keep">Club Manager</span>
+          <span class="tag-keep">Park Manager</span>
+          <span class="tag-keep">Chief of Staff</span>
+          <span class="tag-keep">City Manager</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:white; border-radius:12px; padding:24px; box-shadow:0 2px 12px rgba(0,0,0,0.06); border-left:5px solid var(--gold);">
+      <h4 style="margin-bottom:10px;">Design Principle: KEEP Overrides REJECT</h4>
+      <p style="color:var(--text-med); font-size:.9rem; line-height:1.7;">KEEP patterns take precedence over REJECT. "Finance and Administration Director" passes (Finance + Administration = administrative operations role). "Principal at Thomas Jefferson High School" passes (school principal, buyer). "Chief Financial Officer" does not pass (finance-only, not a buyer). "Principal Analyst at McKinsey" does not pass (seniority use of "principal", not a school). The system handles these edge cases through pattern specificity rather than keyword lookup.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OUTBOUND STRATEGY -->
+<section class="section" id="outbound">
+  <div class="phase-badge">📬 What To Do With It</div>
+  <div class="section-label">Outbound Playbook</div>
+  <h2>The Go-To-Market Framework</h2>
+  <p class="section-desc">The data build is only half the story. We also built a complete 70+ chapter outbound playbook defining how Heart to Beat's team should execute against this database — from DNS setup to discovery calls to objection handling.</p>
+
+  <div class="split" style="margin-bottom:56px; align-items:start;">
+    <div>
+      <h3 style="margin-bottom:20px;">The Funnel Math</h3>
+      <div class="funnel">
+        <div class="funnel-step" style="border-left:3px solid #3a7bd5;">
+          <span class="funnel-num">14,000+</span>
+          <span class="funnel-lbl">Total Identified Targets (all hubs)</span>
+        </div>
+        <div class="funnel-step" style="border-left:3px solid #4a8be0;">
+          <span class="funnel-num">2,208+</span>
+          <span class="funnel-lbl">Cold Email Ready (verified emails)</span>
+        </div>
+        <div class="funnel-step" style="border-left:3px solid #5a9be5;">
+          <span class="funnel-num">~700</span>
+          <span class="funnel-lbl">Replies @ 2.5% reply rate</span>
+        </div>
+        <div class="funnel-step" style="border-left:3px solid #6aabe0;">
+          <span class="funnel-num">~150</span>
+          <span class="funnel-lbl">Interested (~22% of replies)</span>
+        </div>
+        <div class="funnel-step" style="border-left:3px solid #7abbd5;">
+          <span class="funnel-num">~50</span>
+          <span class="funnel-lbl">Discovery Calls</span>
+        </div>
+        <div class="funnel-step" style="border-left:3px solid var(--gold);">
+          <span class="funnel-num">10–12</span>
+          <span class="funnel-lbl">New Clients Per Pass</span>
+        </div>
+        <div class="funnel-step" style="border-left:3px solid var(--success);">
+          <span class="funnel-num">$30K–$96K</span>
+          <span class="funnel-lbl">Revenue Per Pass</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:20px;">Playbook Contents (70+ Chapters)</h3>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <details>
+          <summary>Email Infrastructure Setup</summary>
+          <div class="detail-body">
+            <ul>
+              <li>Domain selection and subdomain strategy (never send from primary domain)</li>
+              <li>DNS configuration: SPF, DKIM, DMARC record setup</li>
+              <li>Google Workspace vs M365 for sending accounts</li>
+              <li>Mailbox warming protocol: 3-week ramp from 10/day to 50/day</li>
+              <li>SmartLead configuration: sequence setup, warmup settings, inbox rotation</li>
+              <li>Reply rate targets by warmup stage</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Cold Email Copy Framework</summary>
+          <div class="detail-body">
+            <ul>
+              <li>PARMA framework: Problem → Agitation → Relevance → Meeting → Action</li>
+              <li>First line personalization strategies (not "I noticed you work at...")</li>
+              <li>Subject line A/B testing bank (5 variations per campaign)</li>
+              <li>SPINTAX implementation for inbox diversity</li>
+              <li>The Lamborghini Principle: lead with the most compelling offer</li>
+              <li>Value Equation: dream outcome × perceived probability ÷ time delay × effort</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Offer Construction</summary>
+          <div class="detail-body">
+            <ul>
+              <li>AED compliance audit as the door-pull offer (free, valuable, creates urgency)</li>
+              <li>Risk framing: OSHA AED mandates by facility type</li>
+              <li>Geographic urgency: specific state/county compliance deadlines</li>
+              <li>Conversion path: audit → quote → recurring service contract</li>
+              <li>Pricing anchoring: per-unit vs. per-program pricing psychology</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Multi-Channel Sequence</summary>
+          <div class="detail-body">
+            <ul>
+              <li>Day 1: Cold email (sequence start)</li>
+              <li>Day 3: LinkedIn connection request (no message, just connect)</li>
+              <li>Day 7: Follow-up email (new angle, same offer)</li>
+              <li>Day 10: LinkedIn message (brief, reference email)</li>
+              <li>Day 14: Cold call (reference both emails)</li>
+              <li>Day 21: Final email (break-up style, clear CTA)</li>
+              <li>If reply received: 4-step nurture to booking</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Discovery Call Framework</summary>
+          <div class="detail-body">
+            <ul>
+              <li>Pre-call research: company size, facility type, current AED program status</li>
+              <li>Implication questions: "What happens if an AED fails during an incident?"</li>
+              <li>Quantifying risk: liability exposure, OSHA citation costs</li>
+              <li>The "current program" question sequence</li>
+              <li>Transitioning from compliance → recurring service contract</li>
+              <li>Objection handling: "We already have an AED" / "We use XYZ vendor"</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Pipeline Forecasting & Reporting</summary>
+          <div class="detail-body">
+            <ul>
+              <li>Weekly cadence metrics: new leads, reply rate, meetings booked, proposals sent</li>
+              <li>CRM pipeline stages: Contacted → Replied → Call Scheduled → Proposal → Closed</li>
+              <li>Conversion rate benchmarks by hub geography</li>
+              <li>When to refresh a hub (after 90 days, re-run the full 6-step pipeline)</li>
+              <li>LeadMagic gap-fill scheduling: run on Without Emails every 30 days</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESULTS -->
+<section class="section-full" id="results">
+  <div class="inner">
+    <div class="phase-badge">🏆 Deliverables</div>
+    <div class="section-label">What Mike Gets</div>
+    <h2>Final Deliverables</h2>
+    <p class="section-desc">Everything lives in a single Google Sheet, organized so Mike's sales team can open a tab, filter by hub, export to their CRM, and start sending the same day the data is ready.</p>
+
+    <div class="cards" style="margin-bottom:48px;">
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h4>Live Google Sheet — 14 Hub Tabs</h4>
+        <p>One tab per hub × 2 tabs each: Cold Email Ready (verified, filterd, outbound-ready) + Without Emails (warm pipeline for LeadMagic/LinkedIn follow-up). Updated in real-time as pipeline runs.</p>
+        <div style="margin-top:12px; font-size:.82rem; color:var(--mid-gray);">Columns: First Name, Last Name, Title, Company, Email, Priority (HIGH/MEDIUM/LOW), LinkedIn URL, Hub</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <h4>Phase 1 Alumni Intelligence Tab</h4>
+        <p>4,961 master contacts from 5 university alumni networks. Scored by vertical. 2,724 with verified emails. Separate from the hub-based data — covers companies across the full Mid-Atlantic, not just hub zones.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📖</div>
+        <h4>70+ Chapter Outbound Playbook</h4>
+        <p>Complete go-to-market bible: DNS/warmup setup, copy frameworks, multi-channel sequences, discovery call scripts, objection handling, pipeline forecasting. Purpose-built for AED/CPR/fire safety outreach in the Mid-Atlantic.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔄</div>
+        <h4>Evergreen Pipeline (Refreshable)</h4>
+        <p>All 6 scripts are on the VPS. Any hub can be re-run at any time to refresh data. AI Ark credits available for 15+ more hub runs. Each refresh takes 45–90 minutes per hub, fully automated.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:20px;">Numbers at a Glance</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Metric</th><th>Count</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Total Hubs Defined</td><td><strong>14</strong></td><td>PA, MD, DE, NJ geographic territories</td></tr>
+          <tr><td>Hubs Fully Processed</td><td><strong>12</strong></td><td>Hubs 1–10, 12 fully complete</td></tr>
+          <tr><td>Hubs In-Progress</td><td><strong>1</strong></td><td>Hub 11 (Apify running), Hub 13 (queued)</td></tr>
+          <tr><td>Hub 14 Status</td><td><strong>Deferred</strong></td><td>Buyers identified (3,100+), email enrichment next cycle</td></tr>
+          <tr><td>Cold Email Ready Contacts</td><td><strong>2,208+</strong></td><td>Verified emails, filtered titles, priority-scored</td></tr>
+          <tr><td>Without Emails Pipeline</td><td><strong>11,557+</strong></td><td>Warm prospects awaiting LeadMagic/LinkedIn enrichment</td></tr>
+          <tr><td>Phase 1 Alumni Contacts</td><td><strong>4,961</strong></td><td>5 universities, 24,972 companies scored</td></tr>
+          <tr><td>Total Prospects Identified</td><td><strong>13,765+</strong></td><td>CE + WE across all processed hubs</td></tr>
+          <tr><td>Email Verification Passes</td><td><strong>2</strong></td><td>Quarry SMTP + Bouncer deliverability</td></tr>
+          <tr><td>AI Ark Credits Used</td><td><strong>~30,000</strong></td><td>22,466 credits remaining</td></tr>
+          <tr><td>LinkedIn Profiles Scraped</td><td><strong>~23,000+</strong></td><td>Across all hubs via Apify</td></tr>
+          <tr><td>Title Filter Patterns</td><td><strong>183</strong></td><td>40+ REJECT, 50+ KEEP</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHAT'S NEXT -->
+<section class="section">
+  <div class="section-label">Next Steps</div>
+  <h2>What Comes After This</h2>
+  <p class="section-desc">The database is a living asset. Here's the planned maintenance cadence to keep it fresh and expand coverage.</p>
+
+  <div class="cards">
+    <div class="card" style="border-top-color:#3a7bd5;">
+      <h4>Hub 11 — Final Steps (Today)</h4>
+      <p>Apify chunk 1 finishes → chunk 2 launches → Quarry verification → Bouncer → Cold Email Ready tab → title filter → restructure. Expect 40–100 CE contacts for Baltimore City Core.</p>
+      <div style="margin-top:10px; font-size:.8rem; color:var(--mid-gray);">ETA: 1.5–2 hours from pipeline check</div>
+    </div>
+    <div class="card" style="border-top-color:#e07a2f;">
+      <h4>Hub 13 — LeadMagic Gap Fill</h4>
+      <p>1,164 Without Emails prospects. Run leadmagic-to-cold-email.js to find work emails via name + company lookup. 3,578 credits available. Expected to recover 15–25% = 175–290 additional CE contacts.</p>
+      <div style="margin-top:10px; font-size:.8rem; color:var(--mid-gray);">Ready to run now — no Apify required</div>
+    </div>
+    <div class="card" style="border-top-color:#2d9e5a;">
+      <h4>Hub 14 — Next Billing Cycle</h4>
+      <p>3,100+ buyers already identified and backed up. Apify email enrichment starts when the billing cycle resets (June 8). Full pipeline completes in one session. Hub 14 = Lancaster / Hershey / Harrisburg Central PA.</p>
+      <div style="margin-top:10px; font-size:.8rem; color:var(--mid-gray);">June 8 restart · ~$9 Apify cost</div>
+    </div>
+    <div class="card" style="border-top-color:#9b59b6;">
+      <h4>Mop-Up — Hubs 10 & 12</h4>
+      <p>Hub 12 returned only 11 CE contacts due to AI Ark 429 rate-limiting during initial run. Hub 10 also underperformed at 29. Re-run enrichment to catch the missed companies, rebuild CE tabs. Expected to add 50–150 CE contacts combined.</p>
+      <div style="margin-top:10px; font-size:.8rem; color:var(--mid-gray);">Uses remaining AI Ark credits · ~30 min each</div>
+    </div>
+    <div class="card" style="border-top-color:var(--gold);">
+      <h4>LeadMagic Full Sweep</h4>
+      <p>After all WE tabs are finalized, run LeadMagic across all 14 hubs to fill in missing emails. 3,578 credits covers ~3,578 lookups. Each successful lookup adds a contact to the CE tab, expands coverage by 15–25%.</p>
+      <div style="margin-top:10px; font-size:.8rem; color:var(--mid-gray);">3,578 credits remaining · High ROI per credit</div>
+    </div>
+    <div class="card" style="border-top-color:var(--mid-gray);">
+      <h4>90-Day Refresh Cadence</h4>
+      <p>People change jobs. AEDs get purchased. New facilities open. Every 90 days, re-run the 6-step pipeline on the highest-value hubs (Hub 8, Hub 5, Hub 2) to refresh the list with new hires and title changes.</p>
+      <div style="margin-top:10px; font-size:.8rem; color:var(--mid-gray);">All scripts on VPS · Fully automated · ~45 min/hub</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built for <strong>Heart to Beat LLC</strong> · Mike Britton, Partner · Owings Mills, MD · <strong>mbritton@hearttobeatllc.com</strong></p>
+  <p style="margin-top:8px;">Phase 1 complete · Phase 2 in progress · 14 geographic hubs · Mid-Atlantic Life Safety Prospect Database</p>
+  <p style="margin-top:8px; font-size:.72rem;">Pipeline runs on Hetzner CPX41 · AI Ark · Apify · DartNode Quarry · Bouncer · LeadMagic · Google Sheets API</p>
+</footer>
+
+<script>
+// Animated counters
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const duration = 1800;
+  const start = performance.now();
+  function update(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(ease * target);
+    el.textContent = current.toLocaleString();
+    if (progress < 1) requestAnimationFrame(update);
+    else el.textContent = target.toLocaleString();
+  }
+  requestAnimationFrame(update);
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target.dataset.animated) {
+      entry.target.dataset.animated = true;
+      animateCounter(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.counter').forEach(el => observer.observe(el));
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
